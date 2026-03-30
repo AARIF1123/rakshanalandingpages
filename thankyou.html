@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>Thank You | Rakshana Infotech Academy</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+      color: #1e293b;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    @keyframes checkmark {
+      0% {
+        transform: scale(0);
+        opacity: 0;
+      }
+      50% {
+        transform: scale(1.2);
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      background: linear-gradient(135deg, #0a2472 0%, #1e3a8a 100%);
+      color: white;
+      padding: 20px 0;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo-image {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      object-fit: contain;
+      background: white;
+      padding: 5px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .logo-text h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffffff, #e0e7ff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      line-height: 1.2;
+    }
+
+    .logo-text span {
+      font-size: 0.8rem;
+      display: block;
+      color: #a5b4fc;
+      font-weight: 400;
+    }
+
+    .phone-number {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.1);
+      padding: 10px 20px;
+      border-radius: 50px;
+      transition: all 0.3s;
+      text-decoration: none;
+      color: white;
+    }
+
+    .phone-number:hover {
+      background: rgba(255,107,53,0.3);
+      transform: scale(1.05);
+    }
+
+    .phone-number i {
+      color: #ff6b35;
+      font-size: 1.1rem;
+    }
+
+    /* ===== THANK YOU SECTION ===== */
+    .thank-you-section {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .thank-you-section:before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(10,36,114,0.03) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: float 10s ease-in-out infinite;
+    }
+
+    .thank-you-section:after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(255,107,53,0.03) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: float 12s ease-in-out infinite reverse;
+    }
+
+    .thank-you-card {
+      background: white;
+      padding: 60px 40px;
+      border-radius: 40px;
+      box-shadow: 0 30px 60px rgba(10,36,114,0.1);
+      max-width: 700px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      border: 1px solid rgba(255,107,53,0.1);
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .checkmark-circle {
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(135deg, #ff6b35, #ff8c5a);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 30px;
+      box-shadow: 0 20px 40px rgba(255,107,53,0.3);
+      animation: checkmark 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+    }
+
+    .checkmark-circle i {
+      font-size: 60px;
+      color: white;
+    }
+
+    .thank-you-card h1 {
+      font-size: 3rem;
+      color: #0a2472;
+      margin-bottom: 20px;
+      font-weight: 800;
+    }
+
+    .thank-you-card .highlight {
+      color: #ff6b35;
+    }
+
+    .thank-you-card p {
+      font-size: 1.2rem;
+      color: #64748b;
+      margin-bottom: 30px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .info-box {
+      background: linear-gradient(135deg, #f8fafc, #ffffff);
+      border: 2px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 30px;
+      margin: 30px 0;
+      text-align: left;
+    }
+
+    .info-box h3 {
+      color: #0a2472;
+      margin-bottom: 20px;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .info-box h3 i {
+      color: #ff6b35;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+      padding: 15px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+      transition: transform 0.3s;
+    }
+
+    .info-item:hover {
+      transform: translateX(5px);
+    }
+
+    .info-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #0a2472, #1e3a8a);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .info-icon i {
+      font-size: 24px;
+      color: white;
+    }
+
+    .info-text h4 {
+      color: #0a2472;
+      margin-bottom: 5px;
+      font-size: 1.1rem;
+    }
+
+    .info-text a {
+      color: #64748b;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: color 0.3s;
+    }
+
+    .info-text a:hover {
+      color: #ff6b35;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: #ff6b35;
+      color: white;
+      padding: 16px 40px;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+      box-shadow: 0 10px 20px rgba(255,107,53,0.3);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #ff4f1a;
+      transform: translateY(-2px);
+      box-shadow: 0 15px 30px rgba(255,107,53,0.4);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #0a2472;
+      padding: 16px 40px;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+      border: 2px solid #0a2472;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-secondary:hover {
+      background: #0a2472;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .social-share {
+      margin-top: 40px;
+      padding-top: 30px;
+      border-top: 2px solid #e2e8f0;
+    }
+
+    .social-share p {
+      color: #64748b;
+      margin-bottom: 15px;
+      font-size: 1rem;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    .social-icons a {
+      width: 45px;
+      height: 45px;
+      background: #f1f5f9;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0a2472;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+
+    .social-icons a:hover {
+      background: #ff6b35;
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    /* ===== TIMELINE ===== */
+    .timeline {
+      display: flex;
+      justify-content: space-between;
+      margin: 40px 0;
+      position: relative;
+    }
+
+    .timeline:before {
+      content: '';
+      position: absolute;
+      top: 25px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, #ff6b35, #0a2472);
+      z-index: 1;
+    }
+
+    .timeline-step {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      background: white;
+      padding: 0 10px;
+    }
+
+    .timeline-icon {
+      width: 50px;
+      height: 50px;
+      background: white;
+      border: 2px solid #ff6b35;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px;
+      color: #ff6b35;
+      font-weight: bold;
+    }
+
+    .timeline-step.active .timeline-icon {
+      background: #ff6b35;
+      color: white;
+    }
+
+    .timeline-step p {
+      font-size: 0.9rem;
+      color: #64748b;
+      margin: 0;
+    }
+
+    .timeline-step.active p {
+      color: #0a2472;
+      font-weight: 600;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #0f172a;
+      color: white;
+      padding: 40px 0 20px;
+      margin-top: auto;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid #1e293b;
+      color: #64748b;
+    }
+
+    /* ===== FLOATING CTA ===== */
+    .floating-cta {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #ff6b35;
+      color: white;
+      padding: 15px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(255,107,53,0.4);
+      z-index: 99;
+      animation: pulse 2s infinite;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .floating-cta:hover {
+      background: #ff4f1a;
+      color: white;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        text-align: center;
+      }
+      .logo-container {
+        flex-direction: column;
+      }
+      .thank-you-card {
+        padding: 40px 20px;
+      }
+      .thank-you-card h1 {
+        font-size: 2.2rem;
+      }
+      .action-buttons {
+        flex-direction: column;
+      }
+      .btn-primary, .btn-secondary {
+        width: 100%;
+        justify-content: center;
+      }
+      .timeline {
+        flex-direction: column;
+        gap: 20px;
+      }
+      .timeline:before {
+        display: none;
+      }
+      .timeline-step {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        text-align: left;
+      }
+      .timeline-icon {
+        margin: 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .floating-cta {
+        bottom: 20px;
+        right: 20px;
+        padding: 12px 20px;
+        font-size: 0.9rem;
+      }
+      .info-item {
+        flex-direction: column;
+        text-align: center;
+      }
+      .info-text {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating CTA - Direct Call Link -->
+  <a href="tel:+919845163463" class="floating-cta">
+    <i class="fas fa-phone-alt"></i> Call Now: +91 98451 63463
+  </a>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo-container">
+          <img src="logo.png" alt="Rakshana Infotech Academy Logo" class="logo-image" 
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <div class="logo-text">
+            <h2>RAKSHANA</h2>
+            <span>INFOTECH ACADEMY</span>
+          </div>
+        </div>
+        <a href="tel:+919845163463" class="phone-number">
+          <i class="fas fa-phone-alt"></i>
+          <span>+91 98451 63463 | +91 76676 66883</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Thank You Section -->
+  <section class="thank-you-section">
+    <div class="container">
+      <div class="thank-you-card">
+        <div class="checkmark-circle">
+          <i class="fas fa-check"></i>
+        </div>
+        
+        <h1>Thank You<span class="highlight">!</span></h1>
+        <p>Your request has been successfully submitted. Our career counselor will contact you within 24 hours.</p>
+
+        <!-- Timeline -->
+        <div class="timeline">
+          <div class="timeline-step active">
+            <div class="timeline-icon">1</div>
+            <p>Form Submitted</p>
+          </div>
+          <div class="timeline-step">
+            <div class="timeline-icon">2</div>
+            <p>Counselor Calls</p>
+          </div>
+          <div class="timeline-step">
+            <div class="timeline-icon">3</div>
+            <p>Career Discussion</p>
+          </div>
+          <div class="timeline-step">
+            <div class="timeline-icon">4</div>
+            <p>Enrollment</p>
+          </div>
+        </div>
+
+        <!-- Quick Contact Info -->
+        <div class="info-box">
+          <h3>
+            <i class="fas fa-clock"></i>
+            While You Wait
+          </h3>
+          
+          <div class="info-item">
+            <div class="info-icon">
+              <i class="fas fa-phone-alt"></i>
+            </div>
+            <div class="info-text">
+              <h4>Call Us Directly</h4>
+              <a href="tel:+919845163463">+91 98451 63463</a> | 
+              <a href="tel:+917667666883">+91 76676 66883</a>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon">
+              <i class="fab fa-whatsapp"></i>
+            </div>
+            <div class="info-text">
+              <h4>WhatsApp Us</h4>
+              <a href="https://wa.me/919845163463">+91 98451 63463</a>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div class="info-text">
+              <h4>Email Us</h4>
+              <a href="mailto:rakshanainfoedu@gmail.com">rakshanainfoedu@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div class="info-text">
+              <h4>Visit Us</h4>
+              <span>P1, Ramalingam Nagar, Kolathur, Chennai - 600099</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- What to expect -->
+        <div style="background: #f8fafc; padding: 20px; border-radius: 15px; margin: 20px 0;">
+          <h4 style="color: #0a2472; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+            <i class="fas fa-star" style="color: #ff6b35;"></i>
+            What happens next?
+          </h4>
+          <ul style="list-style: none; text-align: left;">
+            <li style="margin-bottom: 10px; display: flex; align-items: center; gap: 10px;">
+              <i class="fas fa-check-circle" style="color: #ff6b35;"></i>
+              Our counselor will review your application
+            </li>
+            <li style="margin-bottom: 10px; display: flex; align-items: center; gap: 10px;">
+              <i class="fas fa-check-circle" style="color: #ff6b35;"></i>
+              You'll receive a call within 24 hours
+            </li>
+            <li style="margin-bottom: 10px; display: flex; align-items: center; gap: 10px;">
+              <i class="fas fa-check-circle" style="color: #ff6b35;"></i>
+              We'll discuss your career goals and suitable programs
+            </li>
+            <li style="margin-bottom: 10px; display: flex; align-items: center; gap: 10px;">
+              <i class="fas fa-check-circle" style="color: #ff6b35;"></i>
+              Get personalized counseling and fee details
+            </li>
+          </ul>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+          <a href="index.html" class="btn-primary">
+            <i class="fas fa-home"></i> Back to Home
+          </a>
+          <!-- <a href="#" class="btn-secondary" onclick="window.print(); return false;">
+            <i class="fas fa-download"></i> Save This Page
+          </a> -->
+        </div>
+
+        <!-- Social Share -->
+        <!-- <div class="social-share">
+          <p>Share with friends who might be interested</p>
+          <div class="social-icons">
+            <a href="https://www.facebook.com/sharer/sharer.php?u=https://rakshanainfotech.com" target="_blank">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://twitter.com/intent/tweet?url=https://rakshanainfotech.com&text=Join%20Rakshana%20Infotech%20Academy%20for%20a%20successful%20career!" target="_blank">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://rakshanainfotech.com" target="_blank">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="https://wa.me/?text=Check%20out%20Rakshana%20Infotech%20Academy%20for%20career%20courses%20https://rakshanainfotech.com" target="_blank">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+          </div>
+        </div> -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2026 Rakshana Infotech Academy Pvt Ltd. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Auto redirect to home after 60 seconds (optional)
+    setTimeout(function() {
+      // Uncomment the line below if you want auto-redirect
+      // window.location.href = 'index.html';
+    }, 60000);
+
+    // Print friendly version
+    function printThankYou() {
+      window.print();
+    }
+
+    // Track page view (for analytics)
+    console.log('Thank you page loaded - Form submission successful');
+
+    // Get referral source if any
+    const urlParams = new URLSearchParams(window.location.search);
+    const source = urlParams.get('source');
+    if (source) {
+      console.log('Referred from:', source);
+    }
+
+    // Add smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // Handle WhatsApp click tracking
+    document.querySelectorAll('a[href^="https://wa.me"]').forEach(link => {
+      link.addEventListener('click', function() {
+        console.log('WhatsApp link clicked');
+        // Add analytics tracking here if needed
+      });
+    });
+  </script>
+</body>
+</html>
